@@ -35,7 +35,7 @@ const PDFParser = ({ setData }) => {
         }
 
         let regex =
-          /(?<academic_year>\d{4} - \d{4})|(?<full_name>(M\.|Mme\.) \w+ \w+)|((?<unit_title>UE\s*\d\.\d - UE\s*\d\.\d)\s(?<unit_name>\w*))|((?<course_category>R\d\.\d{2}|SAE \d\.\d{2})\s(?<course_name>[\w .é&',]+?)\s*(?<coefficient>\d?\d\.\d)\s*(?<score>\d?\d\.\d{2}))/gm;
+          /(?<academic_year>\d{4} - \d{4})|(?<full_name>(M\.?|Mme\.?) \w+ \w+)|((?<unit_title>UE\s*\d\.\d - UE\s*\d\.\d)\s(?<unit_name>\w*))|((?<course_category>R\d\.\d{2}|SAE \d\.\d{2})\s(?<course_name>[\w .é&',]+?)\s*(?<coefficient>\d?\d\.\d)\s*(?<score>\d?\d\.\d{2}))/gm;
         
         const matches = [...fullText.matchAll(regex)];
         const parsedData = matches
@@ -44,6 +44,8 @@ const PDFParser = ({ setData }) => {
 
         // Update state with parsed data
         setData(parsedData);
+        console.log("Full Text:", fullText);
+        console.log("Parsed Data:", parsedData);
       } catch (error) {
         console.error("Error parsing PDF:", error);
       }
